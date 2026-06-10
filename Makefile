@@ -4,12 +4,12 @@ LDFLAGS =
 
 EXEC = hello
 
-all: $(EXEC) po/fr/$(EXEC).mo
+all: $(EXEC) po/fr/$(EXEC).mo po/pt-br/$(EXEC)
 
 $(EXEC): $(EXEC).c 
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $< $(LDFLAGS)
 
-po/fr/$(EXEC).mo: po/fr/$(EXEC).po
+po/fr/$(EXEC).mo: po/fr/$(EXEC).po po/pt-br/$(EXEC)
 	msgfmt --output-file=$@ $<
 
 po/fr/$(EXEC).po: po/$(EXEC).pot
